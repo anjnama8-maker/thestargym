@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Star Gym | Focal Point & Salempur, Jalandhar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Oswald', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              gold: '#F59E0B',
+              amber: '#D97706',
+              dark: '#09090B',
+              card: '#121215',
+              border: '#27272A'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #09090B;
+      color: #F4F4F5;
+      overflow-x: hidden;
+    }
+    .glass-card {
+      background: rgba(18, 18, 21, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .gold-glow {
+      box-shadow: 0 0 30px rgba(245, 158, 11, 0.22);
+    }
+    .hero-bg {
+      background-image: linear-gradient(to bottom, rgba(9, 9, 11, 0.72), rgba(9, 9, 11, 0.96)),
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+    .bar-transition {
+      transition: height 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-black">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-zinc-900 border border-amber-500/50 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+      <i class="fa-solid fa-circle-check text-amber-400 text-lg"></i>
+      <span id="toast-msg" class="text-sm font-medium">Action completed!</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 inset-x-0 z-40 glass-card border-b border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-black font-black text-xl shadow-lg group-hover:scale-105 transition">
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div>
+            <span class="font-display text-xl sm:text-2xl tracking-wider font-bold text-white uppercase">THE STAR <span class="text-amber-400">GYM</span></span>
+            <p class="text-[10px] uppercase tracking-widest text-zinc-400 -mt-1">Jalandhar • Est. Fitness Hub</p>
+          </div>
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+          <a href="#timings" class="hover:text-amber-400 transition">Timings & Crowd</a>
+          <a href="#facilities" class="hover:text-amber-400 transition">Facilities</a>
+          <a href="#plans" class="hover:text-amber-400 transition">Plans (₹300/mo)</a>
+          <a href="#calculator" class="hover:text-amber-400 transition">BMI Tool</a>
+          <a href="#reviews" class="hover:text-amber-400 transition">Reviews</a>
+          <a href="#contact" class="hover:text-amber-400 transition">Location</a>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="tel:+918968272797" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-sm font-semibold border border-zinc-700 transition">
+            <i class="fa-solid fa-phone text-amber-400"></i>
+            <span>089682 72797</span>
+          </a>
+          <button onclick="openModal('Free 3-Day Trial Pass')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-black font-bold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition transform active:scale-95">
+            Join ₹300/mo
+          </button>
+          <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl bg-zinc-800 text-zinc-200">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-zinc-950 border-b border-zinc-800 px-4 pt-2 pb-5 space-y-2">
+      <a href="#timings" class="block py-2.5 px-3 rounded-xl hover:bg-zinc-900 text-zinc-300 font-medium">Timings & Live Crowd</a>
+      <a href="#facilities" class="block py-2.5 px-3 rounded-xl hover:bg-zinc-900 text-zinc-300 font-medium">Equipment & Facilities</a>
+      <a href="#plans" class="block py-2.5 px-3 rounded-xl hover:bg-zinc-900 text-zinc-300 font-medium">Membership Plans (₹300/mo)</a>
+      <a href="#calculator" class="block py-2.5 px-3 rounded-xl hover:bg-zinc-900 text-zinc-300 font-medium">BMI & Calorie Calculator</a>
+      <a href="#reviews" class="block py-2.5 px-3 rounded-xl hover:bg-zinc-900 text-zinc-300 font-medium">Google Reviews</a>
+      <a href="#contact" class="block py-2.5 px-3 rounded-xl hover:bg-zinc-900 text-zinc-300 font-medium">Address & Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-bg pt-28 pb-20 sm:pt-36 sm:pb-28 border-b border-zinc-800/80 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Google Rating Pill -->
+          <div class="inline-flex flex-wrap items-center gap-2.5 px-4 py-2 rounded-full bg-zinc-900/90 border border-amber-500/30 text-xs sm:text-sm">
+            <span class="flex items-center gap-1 text-amber-400 font-bold">
+              3.7 <i class="fa-solid fa-star"></i>
+            </span>
+            <span class="text-zinc-400">•</span>
+            <span class="text-zinc-200 font-medium">35+ Verified Google Reviews</span>
+            <span class="text-zinc-400 hidden sm:inline">•</span>
+            <span class="text-emerald-400 font-semibold hidden sm:inline">Focal Point, Jalandhar</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight text-white leading-[1.05]">
+            Transform Your Body, <br/>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-orange-500">
+              Elevate Your Strength
+            </span>
+          </h1>
+
+          <p class="text-zinc-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Jalandhar's most accessible & supportive fitness center located at <strong class="text-white">Main Rd Salempur to Gadaipur, Swaran Park, Focal Point</strong>. Top-line machines, heavy free weights, and tremendous staff support starting at a nominal <span class="text-amber-400 font-bold">₹300/month</span>.
+          </p>
+
+          <!-- Primary Action Row -->
+          <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+            <button onclick="openModal('Starter Plan - ₹300/Month')" class="px-7 py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-black font-extrabold text-base flex items-center justify-center gap-2.5 gold-glow transition transform hover:-translate-y-0.5">
+              <span>Join Now @ ₹300/mo</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <a href="tel:+918968272797" class="px-7 py-4 rounded-2xl bg-zinc-900/90 hover:bg-zinc-800 text-white font-bold text-base border border-zinc-700 flex items-center justify-center gap-2.5 transition">
+              <i class="fa-solid fa-phone-volume text-amber-400"></i>
+              <span>Call: 089682 72797</span>
+            </a>
+          </div>
+
+          <!-- Quick Trust Highlights -->
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-zinc-800/80 max-w-lg">
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-bold text-amber-400">₹300</p>
+              <p class="text-xs text-zinc-400">Nominal Monthly Fee</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-bold text-white">16.5 Hrs</p>
+              <p class="text-xs text-zinc-400">Open Mon–Sat</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-bold text-emerald-400">760+</p>
+              <p class="text-xs text-zinc-400">Active Community</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Quick Status Card -->
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-3xl p-6 sm:p-7 border border-zinc-800 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs uppercase tracking-widest text-zinc-400 font-semibold">Live Gym Status</span>
+              <span id="live-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span id="live-status-text">Checking...</span>
+              </span>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-bold text-white">The Star Gym — Focal Point</h3>
+              <p class="text-xs text-zinc-400 mt-1 flex items-start gap-1.5">
+                <i class="fa-solid fa-location-dot text-amber-400 mt-0.5"></i>
+                <span>Main Rd Salempur to Gadaipur, Swaran Park, Near Verka Milk Plant / Agarwal Market, Jalandhar 144008</span>
+              </p>
+            </div>
+
+            <!-- Live Clock & Next Closing Info -->
+            <div class="bg-zinc-950/90 rounded-2xl p-4 border border-zinc-800/90 flex items-center justify-between">
+              <div>
+                <p class="text-xs text-zinc-400">Local Time (Jalandhar)</p>
+                <p id="jalandhar-clock" class="font-display text-2xl font-bold text-white tracking-wide mt-0.5">--:--:--</p>
+              </div>
+              <div class="text-right">
+                <p class="text-xs text-zinc-400">Today's Schedule</p>
+                <p id="today-hours" class="text-sm font-bold text-amber-400 mt-0.5">5:00 AM – 9:30 PM</p>
+              </div>
+            </div>
+
+            <!-- Dual Contact Numbers -->
+            <div class="space-y-2.5">
+              <p class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Direct Desk & Trainer Lines</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <a href="tel:+918968272797" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-zinc-200 transition">
+                  <span><i class="fa-solid fa-phone text-amber-400 mr-1.5"></i> 089682 72797</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-zinc-500"></i>
+                </a>
+                <a href="tel:+916283830043" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-zinc-200 transition">
+                  <span><i class="fa-brands fa-whatsapp text-emerald-400 mr-1.5"></i> 62838 30043</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-zinc-500"></i>
+                </a>
+              </div>
+            </div>
+
+            <button onclick="openModal('Book Free Visit / Assessment')" class="w-full py-3.5 rounded-xl bg-zinc-100 hover:bg-white text-black font-bold text-sm transition">
+              Book Free Gym Visit Today
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Timings & Interactive Popular Times Widget -->
+  <section id="timings" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+      <div>
+        <span class="text-amber-400 font-bold text-xs uppercase tracking-widest">Plan Your Workout</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase text-white mt-1">Timings & Popular Crowd Hours</h2>
+      </div>
+      <p class="text-zinc-400 text-sm max-w-md">
+        People typically spend <span class="text-white font-semibold">25 min to 4 hr</span> here. Check hourly crowd levels before you head out!
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-8">
+      <!-- Weekly Schedule Card -->
+      <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-7 border border-zinc-800">
+        <div class="flex items-center justify-between mb-5">
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-regular fa-clock text-amber-400"></i> Weekly Opening Hours
+          </h3>
+          <span class="text-xs px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-300">IST (Punjab)</span>
+        </div>
+
+        <ul id="weekly-hours-list" class="space-y-2.5 text-sm">
+          <!-- Populated dynamically via JS to highlight current day -->
+        </ul>
+
+        <div class="mt-6 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/25 flex items-start gap-3">
+          <i class="fa-solid fa-bolt text-amber-400 mt-0.5"></i>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            <strong class="text-amber-300">Pro Tip:</strong> Afternoon slot around <strong class="text-white">4:00 PM</strong> is usually not too busy—ideal for uninterrupted strength & machine sessions!
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Popular Times Bar Chart -->
+      <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-7 border border-zinc-800 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div>
+              <h3 class="text-lg font-bold text-white">Popular Times Estimator</h3>
+              <p id="crowd-summary" class="text-xs text-emerald-400 font-medium mt-0.5">4:00 PM: Usually not too busy</p>
+            </div>
+            <!-- Day Selector Pills -->
+            <div class="flex flex-wrap gap-1.5 bg-zinc-950 p-1.5 rounded-xl border border-zinc-800" id="day-selector">
+              <button data-day="Mon" class="day-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">Mon</button>
+              <button data-day="Tue" class="day-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">Tue</button>
+              <button data-day="Wed" class="day-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">Wed</button>
+              <button data-day="Thu" class="day-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">Thu</button>
+              <button data-day="Fri" class="day-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">Fri</button>
+              <button data-day="Sat" class="day-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">Sat</button>
+              <button data-day="Sun" class="day-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">Sun</button>
+            </div>
+          </div>
+
+          <!-- Chart Area -->
+          <div id="crowd-chart-container" class="h-56 bg-zinc-950/70 rounded-2xl p-4 sm:p-6 border border-zinc-800/80 flex items-end justify-between gap-2 relative">
+            <!-- Bars rendered by JS -->
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-4 text-xs text-zinc-400 border-t border-zinc-800/80 pt-4">
+          <div class="flex items-center gap-4">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400"></span> Chill / Low Crowd</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span> Moderate</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span> Peak Rush</span>
+          </div>
+          <span>Click any bar to inspect hour</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facilities & Equipment Showcase -->
+  <section id="facilities" class="py-16 sm:py-24 bg-zinc-950/70 border-y border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-amber-400 font-bold text-xs uppercase tracking-widest">Complete Workout Setup</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase text-white mt-2">World-Class Equipment & Staff</h2>
+        <p class="text-zinc-400 text-sm sm:text-base mt-3">
+          A pleasant facility inviting all fitness levels—complete with top-line machines, heavy free weights, and certified personal trainers.
+        </p>
+      </div>
+
+      <!-- Interactive Category Filter Tabs -->
+      <div class="flex flex-wrap justify-center gap-2.5 mb-10">
+        <button onclick="filterFacilities('all')" class="fac-tab active px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-black transition">All Zones</button>
+        <button onclick="filterFacilities('strength')" class="fac-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800 transition">Strength & Free Weights</button>
+        <button onclick="filterFacilities('cardio')" class="fac-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800 transition">Cardio & Conditioning</button>
+        <button onclick="filterFacilities('coaching')" class="fac-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800 transition">Personal Training</button>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="facilities-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div data-cat="strength" class="fac-card glass-card rounded-3xl p-6 border border-zinc-800 hover:border-amber-500/40 transition group">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition">
+            <i class="fa-solid fa-dumbbell"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Heavy Free Weights Zone</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+            Complete dumbbell racks, Olympic barbells, squat racks, bench press stations, and calibrated plates for serious hypertrophy.
+          </p>
+          <span class="text-xs font-semibold text-amber-400">Included in ₹300 Plan →</span>
+        </div>
+
+        <!-- Card 2 -->
+        <div data-cat="strength" class="fac-card glass-card rounded-3xl p-6 border border-zinc-800 hover:border-amber-500/40 transition group">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition">
+            <i class="fa-solid fa-gears"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Top-Line Biomech Machines</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+            Smooth cable crossovers, lat pulldowns, leg press, chest fly, and isolated muscle machines designed for injury-free gains.
+          </p>
+          <span class="text-xs font-semibold text-amber-400">Smooth Cable Action →</span>
+        </div>
+
+        <!-- Card 3 -->
+        <div data-cat="cardio" class="fac-card glass-card rounded-3xl p-6 border border-zinc-800 hover:border-amber-500/40 transition group">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition">
+            <i class="fa-solid fa-heart-pulse"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Cardio & Fat-Loss Arena</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+            Commercial treadmills, cross-trainers, spin bikes, and functional HIIT gear to boost stamina and shred stubborn body fat.
+          </p>
+          <span class="text-xs font-semibold text-amber-400">Endurance & Stamina →</span>
+        </div>
+
+        <!-- Card 4 -->
+        <div data-cat="coaching" class="fac-card glass-card rounded-3xl p-6 border border-zinc-800 hover:border-amber-500/40 transition group">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Tremendous Staff Support</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+            Beginner-friendly guidance on form & posture, plus dedicated 1-on-1 Personal Trainers available for rapid body transformation.
+          </p>
+          <span class="text-xs font-semibold text-amber-400">1-on-1 Coaching Available →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Affordable Membership Plans -->
+  <section id="plans" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="text-amber-400 font-bold text-xs uppercase tracking-widest">Pocket-Friendly Fitness</span>
+      <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase text-white mt-2">Transparent Membership Plans</h2>
+      <p class="text-zinc-400 text-sm sm:text-base mt-3">
+        Rated by members as <span class="text-white font-semibold">"₹300/- is very nominal charge"</span>. Start your fitness journey without breaking the bank!
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8 items-stretch">
+      <!-- Plan 1: Featured ₹300 Starter -->
+      <div class="glass-card rounded-3xl p-7 sm:p-8 border-2 border-amber-400 relative flex flex-col justify-between gold-glow">
+        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-amber-400 text-black text-[11px] font-black uppercase tracking-wider px-4 py-1 rounded-full">
+          Most Popular • Nominal Fee
+        </div>
+        <div>
+          <h3 class="text-xl font-bold text-white">Monthly Standard</h3>
+          <p class="text-xs text-zinc-400 mt-1">Best for students & daily gym-goers</p>
+          <div class="my-6 flex items-baseline gap-1">
+            <span class="font-display text-5xl font-bold text-amber-400">₹300</span>
+            <span class="text-zinc-400 text-sm">/ month</span>
+          </div>
+          <ul class="space-y-3 text-sm text-zinc-300 mb-8">
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> Full Gym Floor & Free Weights</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> All Strength Machines Access</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> General Floor Trainer Guidance</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> Flexible Mon–Sat (5 AM–9:30 PM)</li>
+          </ul>
+        </div>
+        <button onclick="openModal('Monthly Standard Plan - ₹300/mo')" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-black font-extrabold text-sm transition">
+          Select ₹300/mo Plan
+        </button>
+      </div>
+
+      <!-- Plan 2: Quarterly Value -->
+      <div class="glass-card rounded-3xl p-7 sm:p-8 border border-zinc-800 flex flex-col justify-between">
+        <div>
+          <h3 class="text-xl font-bold text-white">Quarterly Transformation</h3>
+          <p class="text-xs text-zinc-400 mt-1">3 Months Strength + Cardio Combo</p>
+          <div class="my-6 flex items-baseline gap-1">
+            <span class="font-display text-5xl font-bold text-white">₹800</span>
+            <span class="text-zinc-400 text-sm">/ 3 months</span>
+          </div>
+          <ul class="space-y-3 text-sm text-zinc-300 mb-8">
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-400"></i> Everything in Monthly Plan</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-400"></i> Full Cardio & Treadmill Access</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-400"></i> Custom Workout Split Chart</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-400"></i> Monthly Body Progress Check</li>
+          </ul>
+        </div>
+        <button onclick="openModal('Quarterly Transformation - ₹800/3mo')" class="w-full py-3.5 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-sm border border-zinc-700 transition">
+          Choose Quarterly
+        </button>
+      </div>
+
+      <!-- Plan 3: Personal Training -->
+      <div class="glass-card rounded-3xl p-7 sm:p-8 border border-zinc-800 flex flex-col justify-between">
+        <div>
+          <h3 class="text-xl font-bold text-white">1-on-1 Personal Training</h3>
+          <p class="text-xs text-zinc-400 mt-1">Dedicated coach & custom diet plan</p>
+          <div class="my-6 flex items-baseline gap-1">
+            <span class="font-display text-4xl font-bold text-white">Custom</span>
+            <span class="text-zinc-400 text-sm">/ monthly coaching</span>
+          </div>
+          <ul class="space-y-3 text-sm text-zinc-300 mb-8">
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> Dedicated Personal Gym Trainer</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> Weight Loss / Muscle Gain Diet</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> Assisted Repetitions & Form Check</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> Priority Support from Staff</li>
+          </ul>
+        </div>
+        <button onclick="openModal('1-on-1 Personal Training Inquiry')" class="w-full py-3.5 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-sm border border-zinc-700 transition">
+          Enquire Personal Trainer
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive BMI & Calorie Calculator -->
+  <section id="calculator" class="py-16 sm:py-24 bg-zinc-950/70 border-y border-zinc-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 border border-zinc-800 shadow-2xl">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <span class="text-amber-400 font-bold text-xs uppercase tracking-widest">Free Fitness Tool</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-white">BMI & Daily Calorie Calculator</h2>
+            <p class="text-zinc-400 text-sm">Enter your metrics to calculate your Body Mass Index and recommended daily calorie target.</p>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs text-zinc-400 mb-1.5">Height (cm)</label>
+                <input id="bmi-height" type="number" value="172" min="100" max="240" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm focus:outline-none focus:border-amber-400" />
+              </div>
+              <div>
+                <label class="block text-xs text-zinc-400 mb-1.5">Weight (kg)</label>
+                <input id="bmi-weight" type="number" value="70" min="30" max="200" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm focus:outline-none focus:border-amber-400" />
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <label class="block text-xs text-zinc-400 mb-1.5">Age (yrs)</label>
+                <input id="bmi-age" type="number" value="24" min="14" max="80" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm focus:outline-none focus:border-amber-400" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1.5">Your Primary Fitness Goal</label>
+              <select id="bmi-goal" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm focus:outline-none focus:border-amber-400">
+                <option value="loss">Fat Loss & Lean Toning</option>
+                <option value="maintain" selected>Maintain Fitness & Stamina</option>
+                <option value="gain">Muscle Gain & Strength Bulking</option>
+              </select>
+            </div>
+
+            <button onclick="calculateFitness()" class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-bold text-sm transition">
+              Calculate My Stats
+            </button>
+          </div>
+
+          <!-- Result Display Card -->
+          <div class="lg:col-span-5 bg-zinc-950 rounded-2xl p-6 border border-zinc-800 space-y-5">
+            <div class="flex items-center justify-between border-b border-zinc-800 pb-4">
+              <div>
+                <p class="text-xs text-zinc-400">Your BMI Score</p>
+                <p id="res-bmi" class="font-display text-4xl font-bold text-white mt-0.5">23.7</p>
+              </div>
+              <span id="res-category" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                Normal Weight
+              </span>
+            </div>
+
+            <div>
+              <p class="text-xs text-zinc-400">Recommended Daily Intake</p>
+              <p id="res-calories" class="font-display text-3xl font-bold text-amber-400 mt-0.5">2,280 kcal / day</p>
+              <p id="res-advice" class="text-xs text-zinc-400 mt-2 leading-relaxed">
+                Great baseline! Combine 45 mins of strength training with 15 mins of cardio at The Star Gym.
+              </p>
+            </div>
+
+            <button onclick="openModal('Free Diet & Workout Consultation')" class="w-full py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-amber-400 text-xs font-bold border border-amber-500/30 transition">
+              Discuss Result with Our Trainer →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Google Reviews & Member Testimonials -->
+  <section id="reviews" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+      <div>
+        <span class="text-amber-400 font-bold text-xs uppercase tracking-widest">Community Feedback</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase text-white mt-1">What Jalandhar Says</h2>
+      </div>
+      <div class="flex items-center gap-3 bg-zinc-900 px-4 py-2.5 rounded-2xl border border-zinc-800">
+        <span class="font-display text-2xl font-bold text-amber-400">3.7</span>
+        <div>
+          <div class="text-amber-400 text-xs">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star-half-stroke"></i>
+            <i class="fa-regular fa-star"></i>
+          </div>
+          <p class="text-[11px] text-zinc-400">Based on 35+ Google Reviews</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Real Google Review 1 -->
+      <div class="glass-card rounded-3xl p-6 border border-zinc-800 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="text-amber-400 text-xs">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <span class="text-[11px] text-zinc-500 font-medium">Google Review</span>
+          </div>
+          <p class="text-white font-semibold text-base mb-2">"Tremendous support from all staff"</p>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Trainers and staff members are super helpful, especially if you are starting out. Friendly atmosphere in Focal Point area.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-xs">SG</div>
+          <div>
+            <p class="text-xs font-bold text-white">Verified Local Member</p>
+            <p class="text-[11px] text-zinc-500">Swaran Park, Jalandhar</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real Google Review 2 -->
+      <div class="glass-card rounded-3xl p-6 border border-amber-500/30 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="text-amber-400 text-xs">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <span class="text-[11px] text-amber-400 font-semibold">Top Highlight</span>
+          </div>
+          <p class="text-white font-semibold text-base mb-2">"300/- is very nominal charge."</p>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Unbeatable value for money near Agarwal Market & Salempur. All essential machines and free weights are available without overpriced fees.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-xs">JM</div>
+          <div>
+            <p class="text-xs font-bold text-white">Regular Gym Member</p>
+            <p class="text-[11px] text-zinc-500">Salempur, Jalandhar</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Community Review 3 -->
+      <div class="glass-card rounded-3xl p-6 border border-zinc-800 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="text-amber-400 text-xs">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <span class="text-[11px] text-zinc-500 font-medium">Facebook • 5.0</span>
+          </div>
+          <p class="text-white font-semibold text-base mb-2">"Complete workout facility"</p>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            A pleasant facility inviting all in The Star Gym—comes complete with top-line equipment including machines and free weights.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center font-bold text-xs">FB</div>
+          <div>
+            <p class="text-xs font-bold text-white">Star Gym Community</p>
+            <p class="text-[11px] text-zinc-500">Near Verka Milk Plant</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location, Map Card & Contact Form -->
+  <section id="contact" class="py-16 sm:py-24 bg-zinc-950 border-t border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-8">
+        <!-- Left: Address & Visual Location Card -->
+        <div class="lg:col-span-6 space-y-6">
+          <div>
+            <span class="text-amber-400 font-bold text-xs uppercase tracking-widest">Visit Us Today</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase text-white mt-1">Find The Star Gym</h2>
+          </div>
+
+          <div class="glass-card rounded-3xl p-6 border border-zinc-800 space-y-5">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0 text-lg">
+                <i class="fa-solid fa-map-location-dot"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-white text-base">Official Address</h4>
+                <p class="text-zinc-300 text-sm mt-1 leading-relaxed">
+                  Main Rd Salempur to Gadaipur, Swaran Park, Focal Point, Jalandhar, Punjab 144008
+                </p>
+                <p class="text-xs text-zinc-400 mt-1">
+                  Landmarks: Near Verka Milk Plant • Agarwal Market, Salempur Musalmana
+                </p>
+              </div>
+            </div>
+
+            <!-- Interactive Stylized Map Card -->
+            <div class="relative rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900 p-6">
+              <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#F59E0B 1px, transparent 1px); background-size: 18px 18px;"></div>
+              <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <span class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-400 mb-1">
+                    <i class="fa-solid fa-location-crosshairs"></i> Focal Point • Jalandhar
+                  </span>
+                  <p class="text-white font-bold text-base">The Star Gym (Swaran Park)</p>
+                  <p class="text-xs text-zinc-400">Easy parking • Main Road connectivity</p>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=The+Star+Gym+Main+Rd+Salempur+to+Gadaipur+Swaran+Park+Focal+Point+Jalandhar+Punjab+144008" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs sm:text-sm transition shrink-0">
+                  <i class="fa-solid fa-diamond-turn-right"></i>
+                  <span>Get Directions</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Direct Call / Copy Buttons -->
+            <div class="grid sm:grid-cols-2 gap-3">
+              <button onclick="copyPhone('08968272797')" class="flex items-center justify-between px-4 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-sm text-zinc-200 transition">
+                <span><i class="fa-solid fa-phone text-amber-400 mr-2"></i>089682 72797</span>
+                <span class="text-[11px] text-zinc-500">Copy</span>
+              </button>
+              <button onclick="copyPhone('+916283830043')" class="flex items-center justify-between px-4 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-sm text-zinc-200 transition">
+                <span><i class="fa-solid fa-mobile-screen text-emerald-400 mr-2"></i>+91 62838 30043</span>
+                <span class="text-[11px] text-zinc-500">Copy</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Quick WhatsApp / Callback Inquiry Form -->
+        <div class="lg:col-span-6">
+          <div class="glass-card rounded-3xl p-6 sm:p-8 border border-zinc-800">
+            <h3 class="text-2xl font-bold text-white">Send a Quick Inquiry</h3>
+            <p class="text-zinc-400 text-sm mt-1 mb-6">Want to confirm batch timings or join the ₹300/month plan? Drop your details below.</p>
+
+            <form id="inquiry-form" onsubmit="handleInquirySubmit(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1.5">Full Name *</label>
+                <input id="inq-name" type="text" required placeholder="e.g. Gurpreet Singh" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm focus:outline-none focus:border-amber-400" />
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-medium text-zinc-400 mb-1.5">Phone / WhatsApp Number *</label>
+                  <input id="inq-phone" type="tel" required placeholder="e.g. 98765 43210" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm focus:outline-none focus:border-amber-400" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-zinc-400 mb-1.5">Preferred Batch Time</label>
+                  <select id="inq-batch" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm focus:outline-none focus:border-amber-400">
+                    <option>Morning (5:00 AM – 10:00 AM)</option>
+                    <option selected>Afternoon Chill Slot (4:00 PM)</option>
+                    <option>Evening Peak (5:30 PM – 9:30 PM)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1.5">Interested Plan</label>
+                <select id="inq-plan" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm focus:outline-none focus:border-amber-400">
+                  <option>Monthly Starter Plan (₹300/month)</option>
+                  <option>Quarterly Transformation (₹800/3 months)</option>
+                  <option>Personal Training Inquiry</option>
+                  <option>Free Gym Visit / Trial</option>
+                </select>
+              </div>
+
+              <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                <button type="submit" class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-black font-extrabold text-sm transition">
+                  Request Callback
+                </button>
+                <button type="button" onclick="sendWhatsAppDirect()" class="flex-1 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+                  <i class="fa-brands fa-whatsapp text-lg"></i>
+                  <span>Send via WhatsApp</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-800/80 py-10 bg-black text-center sm:text-left">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span class="font-display text-xl font-bold text-white uppercase">THE STAR <span class="text-amber-400">GYM</span></span>
+        <p class="text-xs text-zinc-500 mt-1">Main Rd Salempur to Gadaipur, Swaran Park, Focal Point, Jalandhar, Punjab 144008</p>
+      </div>
+      <div class="flex items-center gap-4 text-zinc-400 text-sm">
+        <a href="tel:+918968272797" class="hover:text-amber-400 transition">089682 72797</a>
+        <span>•</span>
+        <a href="tel:+916283830043" class="hover:text-amber-400 transition">+91 62838 30043</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Membership / Trial Modal -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-zinc-900 border border-zinc-700 rounded-3xl max-w-md w-full p-6 sm:p-7 relative shadow-2xl">
+      <button onclick="closeModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <span class="text-xs font-bold uppercase tracking-wider text-amber-400">The Star Gym • Jalandhar</span>
+      <h3 id="modal-title" class="text-2xl font-bold text-white mt-1">Join Starter Plan</h3>
+      <p class="text-xs text-zinc-400 mt-1 mb-5">Fill your name & mobile number to reserve your spot at Focal Point branch.</p>
+
+      <form onsubmit="submitModal(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Your Name *</label>
+          <input id="modal-name" type="text" required placeholder="Enter your name" class="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-white text-sm focus:outline-none focus:border-amber-400" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Mobile Number *</label>
+          <input id="modal-phone" type="tel" required placeholder="Enter 10-digit mobile number" class="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-white text-sm focus:outline-none focus:border-amber-400" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-extrabold text-sm transition">
+          Confirm & Connect on WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Interactive Logic -->
+  <script>
+    // Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Toast Helper
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+
+    // Clipboard Copy Helper (Safe for iframes)
+    function copyPhone(number) {
+      const tempInput = document.createElement('input');
+      tempInput.value = number;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(`Copied ${number} to clipboard!`);
+    }
+
+    // 1. Live Gym Open/Closed Checker & Schedule
+    const schedule = [
+      { day: 'Sunday', short: 'Sun', open: false, hours: 'Closed' },
+      { day: 'Monday', short: 'Mon', open: true, hours: '5:00 AM – 9:30 PM' },
+      { day: 'Tuesday', short: 'Tue', open: true, hours: '5:00 AM – 9:30 PM' },
+      { day: 'Wednesday', short: 'Wed', open: true, hours: '5:00 AM – 9:30 PM' },
+      { day: 'Thursday', short: 'Thu', open: true, hours: '5:00 AM – 9:30 PM' },
+      { day: 'Friday', short: 'Fri', open: true, hours: '5:00 AM – 9:30 PM' },
+      { day: 'Saturday', short: 'Sat', open: true, hours: '5:00 AM – 9:30 PM' }
+    ];
+
+    function updateLiveStatus() {
+      const now = new Date();
+      // Convert to IST (UTC +5:30)
+      const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+      const ist = new Date(utc + (3600000 * 5.5));
+
+      const dayIdx = ist.getDay();
+      const hrs = ist.getHours();
+      const mins = ist.getMinutes();
+      const secs = ist.getSeconds();
+      const totalMins = hrs * 60 + mins;
+
+      // Format clock
+      const ampm = hrs >= 12 ? 'PM' : 'AM';
+      const dispHr = hrs % 12 || 12;
+      const pad = (n) => String(n).padStart(2, '0');
+      document.getElementById('jalandhar-clock').textContent = `${pad(dispHr)}:${pad(mins)}:${pad(secs)} ${ampm}`;
+
+      const todayInfo = schedule[dayIdx];
+      document.getElementById('today-hours').textContent = todayInfo.hours;
+
+      // Open between 5:00 AM (300 mins) and 9:30 PM (1290 mins) Mon-Sat
+      const isOpen = todayInfo.open && totalMins >= 300 && totalMins < 1290;
+      const badge = document.getElementById('live-badge');
+      const statusText = document.getElementById('live-status-text');
+
+      if (isOpen) {
+        badge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+        statusText.textContent = 'OPEN NOW • Closes 9:30 PM';
+      } else {
+        badge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30';
+        statusText.textContent = dayIdx === 0 ? 'CLOSED TODAY (Opens Mon 5 AM)' : 'CLOSED NOW (Opens 5 AM)';
+      }
+
+      // Render Weekly Hours List
+      const listEl = document.getElementById('weekly-hours-list');
+      const orderedDays = [1, 2, 3, 4, 5, 6, 0]; // Mon to Sun
+      listEl.innerHTML = orderedDays.map(idx => {
+        const item = schedule[idx];
+        const isToday = idx === dayIdx;
+        return `
+          <li class="flex items-center justify-between px-3.5 py-2.5 rounded-xl ${isToday ? 'bg-amber-500/15 border border-amber-500/40 text-white font-bold' : 'bg-zinc-900/60 text-zinc-300'}">
+            <span class="flex items-center gap-2">
+              ${item.day}
+              ${isToday ? '<span class="text-[10px] uppercase px-2 py-0.5 rounded bg-amber-400 text-black font-black">Today</span>' : ''}
+            </span>
+            <span class="${item.open ? (isToday ? 'text-amber-300' : 'text-zinc-300') : 'text-rose-400 font-semibold'}">${item.hours}</span>
+          </li>
+        `;
+      }).join('');
+    }
+
+    setInterval(updateLiveStatus, 1000);
+    updateLiveStatus();
+
+    // 2. Popular Times Interactive Chart
+    const crowdData = {
+      Mon: [
+        { time: '6 AM', pct: 70, label: 'Busy morning batch' },
+        { time: '8 AM', pct: 55, label: 'Moderate crowd' },
+        { time: '11 AM', pct: 25, label: 'Very quiet' },
+        { time: '2 PM', pct: 20, label: 'Quiet hours' },
+        { time: '4 PM', pct: 35, label: '4 PM: Usually not too busy' },
+        { time: '6 PM', pct: 85, label: 'Peak evening rush' },
+        { time: '8 PM', pct: 75, label: 'Busy evening session' }
+      ],
+      Tue: [
+        { time: '6 AM', pct: 65, label: 'Steady morning crowd' },
+        { time: '8 AM', pct: 50, label: 'Moderate crowd' },
+        { time: '11 AM', pct: 20, label: 'Very quiet' },
+        { time: '2 PM', pct: 18, label: 'Quiet hours' },
+        { time: '4 PM', pct: 32, label: '4 PM: Usually not too busy' },
+        { time: '6 PM', pct: 80, label: 'Peak evening rush' },
+        { time: '8 PM', pct: 70, label: 'Active evening crowd' }
+      ],
+      Wed: [
+        { time: '6 AM', pct: 68, label: 'Morning strength crew' },
+        { time: '8 AM', pct: 48, label: 'Moderate' },
+        { time: '11 AM', pct: 22, label: 'Quiet' },
+        { time: '2 PM', pct: 20, label: 'Quiet' },
+        { time: '4 PM', pct: 35, label: '4 PM: Usually not too busy' },
+        { time: '6 PM', pct: 88, label: 'Peak evening rush' },
+        { time: '8 PM', pct: 72, label: 'Busy' }
+      ],
+      Thu: [
+        { time: '6 AM', pct: 62, label: 'Morning regulars' },
+        { time: '8 AM', pct: 45, label: 'Moderate' },
+        { time: '11 AM', pct: 25, label: 'Quiet' },
+        { time: '2 PM', pct: 20, label: 'Quiet' },
+        { time: '4 PM', pct: 30, label: '4 PM: Usually not too busy' },
+        { time: '6 PM', pct: 82, label: 'Peak evening rush' },
+        { time: '8 PM', pct: 68, label: 'Moderate-Busy' }
+      ],
+      Fri: [
+        { time: '6 AM', pct: 65, label: 'Morning workout rush' },
+        { time: '8 AM', pct: 50, label: 'Moderate' },
+        { time: '11 AM', pct: 22, label: 'Quiet' },
+        { time: '2 PM', pct: 20, label: 'Quiet' },
+        { time: '4 PM', pct: 34, label: '4 PM: Usually not too busy' },
+        { time: '6 PM', pct: 78, label: 'Friday evening session' },
+        { time: '8 PM', pct: 65, label: 'Moderate-Busy' }
+      ],
+      Sat: [
+        { time: '6 AM', pct: 60, label: 'Weekend morning batch' },
+        { time: '8 AM', pct: 68, label: 'Busy weekend morning' },
+        { time: '11 AM', pct: 35, label: 'Not too busy' },
+        { time: '2 PM', pct: 25, label: 'Quiet' },
+        { time: '4 PM', pct: 38, label: '4 PM: Usually not too busy' },
+        { time: '6 PM', pct: 70, label: 'Evening session' },
+        { time: '8 PM', pct: 55, label: 'Winding down' }
+      ],
+      Sun: []
+    };
+
+    function renderCrowdChart(dayShort) {
+      const container = document.getElementById('crowd-chart-container');
+      const summary = document.getElementById('crowd-summary');
+
+      // Update active button styling
+      document.querySelectorAll('.day-btn').forEach(btn => {
+        if (btn.dataset.day === dayShort) {
+          btn.className = 'day-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-400 text-black transition';
+        } else {
+          btn.className = 'day-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition';
+        }
+      });
+
+      if (dayShort === 'Sun') {
+        summary.textContent = 'Sunday: Gym is Closed (Rest & Recovery Day)';
+        summary.className = 'text-xs text-rose-400 font-semibold mt-0.5';
+        container.innerHTML = `
+          <div class="w-full h-full flex flex-col items-center justify-center text-center">
+            <i class="fa-solid fa-bed text-3xl text-zinc-600 mb-2"></i>
+            <p class="text-sm font-bold text-zinc-300">Closed on Sundays</p>
+            <p class="text-xs text-zinc-500 mt-1">Reopens Monday at 5:00 AM sharp!</p>
+          </div>
+        `;
+        return;
+      }
+
+      summary.textContent = `${dayShort} 4:00 PM: Usually not too busy`;
+      summary.className = 'text-xs text-emerald-400 font-semibold mt-0.5';
+
+      const slots = crowdData[dayShort];
+      container.innerHTML = slots.map(slot => {
+        let colorClass = 'bg-emerald-400';
+        if (slot.pct >= 75) colorClass = 'bg-rose-500';
+        else if (slot.pct >= 45) colorClass = 'bg-amber-400';
+
+        const is4PM = slot.time === '4 PM';
+        return `
+          <div onclick="selectHourInfo('${dayShort} ${slot.time}: ${slot.label}')" class="flex-1 h-full flex flex-col items-center justify-end group cursor-pointer">
+            <span class="text-[10px] text-zinc-400 opacity-0 group-hover:opacity-100 transition mb-1 font-bold">${slot.pct}%</span>
+            <div style="height: ${slot.pct}%" class="w-full max-w-[34px] rounded-t-xl ${colorClass} ${is4PM ? 'ring-2 ring-white' : ''} bar-transition group-hover:brightness-110"></div>
+            <span class="text-[10px] sm:text-xs mt-2 ${is4PM ? 'text-white font-bold' : 'text-zinc-400'}">${slot.time}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectHourInfo(text) {
+      const summary = document.getElementById('crowd-summary');
+      summary.textContent = text;
+      summary.className = 'text-xs text-amber-400 font-semibold mt-0.5';
+    }
+
+    document.querySelectorAll('.day-btn').forEach(btn => {
+      btn.addEventListener('click', () => renderCrowdChart(btn.dataset.day));
+    });
+
+    // Initialize chart with current day (defaults to Fri if Sun)
+    const todayShort = schedule[new Date().getDay()].short;
+    renderCrowdChart(todayShort);
+
+    // 3. Facilities Filter
+    function filterFacilities(category) {
+      document.querySelectorAll('.fac-tab').forEach(tab => {
+        tab.className = 'fac-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800 transition';
+      });
+      event.target.className = 'fac-tab active px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-black transition';
+
+      document.querySelectorAll('.fac-card').forEach(card => {
+        if (category === 'all' || card.dataset.cat === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // 4. BMI & Calorie Calculator
+    function calculateFitness() {
+      const h = parseFloat(document.getElementById('bmi-height').value);
+      const w = parseFloat(document.getElementById('bmi-weight').value);
+      const age = parseFloat(document.getElementById('bmi-age').value);
+      const goal = document.getElementById('bmi-goal').value;
+
+      if (!h || !w || !age || h <= 0 || w <= 0) {
+        showToast('Please enter valid height, weight, and age.');
+        return;
+      }
+
+      const heightM = h / 100;
+      const bmi = (w / (heightM * heightM)).toFixed(1);
+      document.getElementById('res-bmi').textContent = bmi;
+
+      const catEl = document.getElementById('res-category');
+      if (bmi < 18.5) {
+        catEl.textContent = 'Underweight';
+        catEl.className = 'px-3 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-400 border border-sky-500/30';
+      } else if (bmi < 25) {
+        catEl.textContent = 'Normal Weight';
+        catEl.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+      } else if (bmi < 30) {
+        catEl.textContent = 'Overweight';
+        catEl.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30';
+      } else {
+        catEl.textContent = 'Obese Range';
+        catEl.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30';
+      }
+
+      // Mifflin-St Jeor approximation * 1.45 moderately active
+      let bmr = (10 * w) + (6.25 * h) - (5 * age) + 5;
+      let tdee = Math.round(bmr * 1.45);
+      let advice = '';
+
+      if (goal === 'loss') {
+        tdee -= 400;
+        advice = 'Calorie deficit set for steady fat loss. Focus on high protein + cardio & compound lifts.';
+      } else if (goal === 'gain') {
+        tdee += 350;
+        advice = 'Calorie surplus set for clean muscle gain. Focus on progressive overload on free weights.';
+      } else {
+        advice = 'Balanced maintenance calories. Combine 45 mins strength training with 15 mins cardio.';
+      }
+
+      document.getElementById('res-calories').textContent = `${tdee.toLocaleString()} kcal / day`;
+      document.getElementById('res-advice').textContent = advice;
+      showToast('BMI & Calorie targets updated!');
+    }
+
+    // 5. Modal & Inquiry Handlers
+    let selectedPlanTitle = 'Starter Plan - ₹300/Month';
+
+    function openModal(planTitle) {
+      selectedPlanTitle = planTitle;
+      document.getElementById('modal-title').textContent = planTitle;
+      const modal = document.getElementById('booking-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitModal(e) {
+      e.preventDefault();
+      const name = document.getElementById('modal-name').value.trim();
+      const phone = document.getElementById('modal-phone').value.trim();
+      const text = encodeURIComponent(`Hi The Star Gym Jalandhar! My name is ${name} (${phone}). I am interested in: ${selectedPlanTitle}.`);
+      closeModal();
+      showToast('Redirecting to The Star Gym WhatsApp...');
+      window.open(`https://wa.me/916283830043?text=${text}`, '_blank');
+    }
+
+    function handleInquirySubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('inq-name').value.trim();
+      showToast(`Thank you ${name}! Our Focal Point desk will call you shortly.`);
+      e.target.reset();
+    }
+
+    function sendWhatsAppDirect() {
+      const name = document.getElementById('inq-name').value.trim() || 'New Member';
+      const batch = document.getElementById('inq-batch').value;
+      const plan = document.getElementById('inq-plan').value;
+      const msg = encodeURIComponent(`Hello The Star Gym Jalandhar! I'm ${name}. Interested in ${plan} (${batch}). Please share details.`);
+      window.open(`https://wa.me/916283830043?text=${msg}`, '_blank');
+    }
+  </script>
+</body>
+</html>
